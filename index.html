@@ -1,654 +1,637 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="A handmade New Year 2027 love letter & bucket list website for Paaro."
-    />
-    <title>Happy New Year 2027, Paaro ♥</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Patrick+Hand&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A handmade New Year 2027 love letter & bucket list website for Paaro." />
+  <title>Happy New Year 2027, Paaro ♥</title>
 
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <!-- Ambient floating canvas for confetti / petals / sparkles -->
-    <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Patrick+Hand&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
 
-    <!-- Reusable SVG defs (bows, lace corner, stamps, hearts) -->
-    <svg class="svg-sprite" aria-hidden="true" focusable="false">
-      <defs>
-        <!-- Glossy Crimson Satin Bow -->
-        <g id="icon-bow" viewBox="0 0 120 76">
-          <path
-            d="M58 34 C46 10, 12 4, 8 24 C4 42, 34 44, 58 36 Z"
-            fill="url(#bowGradL)"
-          />
-          <path
-            d="M62 34 C74 10, 108 4, 112 24 C116 42, 86 44, 62 36 Z"
-            fill="url(#bowGradR)"
-          />
-          <path
-            d="M52 38 C36 48, 22 62, 16 74 L30 70 C38 58, 46 48, 58 41 Z"
-            fill="#6c0a13"
-          />
-          <path
-            d="M68 38 C84 48, 98 62, 104 74 L90 70 C82 58, 74 48, 62 41 Z"
-            fill="#7b0d18"
-          />
-          <ellipse cx="60" cy="36" rx="10" ry="8" fill="#8f1420" />
-          <ellipse cx="58" cy="34" rx="4" ry="2.2" fill="#d97b82" opacity="0.45" />
-          <path
-            d="M22 22 C28 16, 42 18, 50 28"
-            fill="none"
-            stroke="#e38b91"
-            stroke-width="2"
-            opacity="0.42"
-            stroke-linecap="round"
-          />
-          <path
-            d="M98 22 C92 16, 78 18, 70 28"
-            fill="none"
-            stroke="#e38b91"
-            stroke-width="2"
-            opacity="0.42"
-            stroke-linecap="round"
-          />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Ambient floating canvas for confetti / petals / sparkles -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Reusable SVG defs (bows, lace corner, stamps, hearts) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Glossy Crimson Satin Bow -->
+      <g id="icon-bow" viewBox="0 0 120 76">
+        <path d="M58 34 C46 10, 12 4, 8 24 C4 42, 34 44, 58 36 Z" fill="url(#bowGradL)" />
+        <path d="M62 34 C74 10, 108 4, 112 24 C116 42, 86 44, 62 36 Z" fill="url(#bowGradR)" />
+        <path d="M52 38 C36 48, 22 62, 16 74 L30 70 C38 58, 46 48, 58 41 Z" fill="#6c0a13" />
+        <path d="M68 38 C84 48, 98 62, 104 74 L90 70 C82 58, 74 48, 62 41 Z" fill="#7b0d18" />
+        <ellipse cx="60" cy="36" rx="10" ry="8" fill="#8f1420" />
+        <ellipse cx="58" cy="34" rx="4" ry="2.2" fill="#d97b82" opacity="0.45" />
+        <path d="M22 22 C28 16, 42 18, 50 28" fill="none" stroke="#e38b91" stroke-width="2" opacity="0.42"
+          stroke-linecap="round" />
+        <path d="M98 22 C92 16, 78 18, 70 28" fill="none" stroke="#e38b91" stroke-width="2" opacity="0.42"
+          stroke-linecap="round" />
+      </g>
+
+      <linearGradient id="bowGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#b4222f" />
+        <stop offset="55%" stop-color="#7c0e18" />
+        <stop offset="100%" stop-color="#4d060c" />
+      </linearGradient>
+      <linearGradient id="bowGradR" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#b4222f" />
+        <stop offset="55%" stop-color="#7c0e18" />
+        <stop offset="100%" stop-color="#4d060c" />
+      </linearGradient>
+
+      <!-- Delicate Scalloped Lace Corner -->
+      <g id="icon-lace-corner" viewBox="0 0 110 110">
+        <path d="M0 0 L92 0 C88 18, 76 18, 72 30 C60 32, 58 46, 46 48 C44 60, 30 62, 28 74 C16 78, 16 90, 0 94 Z"
+          fill="rgba(255,250,242,0.92)" />
+        <circle cx="16" cy="16" r="4" fill="#630c16" opacity="0.82" />
+        <circle cx="34" cy="14" r="3" fill="#630c16" opacity="0.72" />
+        <circle cx="14" cy="34" r="3" fill="#630c16" opacity="0.72" />
+        <circle cx="32" cy="32" r="3.5" fill="#630c16" opacity="0.76" />
+        <circle cx="52" cy="16" r="2.6" fill="#630c16" opacity="0.65" />
+        <circle cx="16" cy="52" r="2.6" fill="#630c16" opacity="0.65" />
+        <circle cx="48" cy="34" r="2.2" fill="#630c16" opacity="0.6" />
+        <circle cx="34" cy="48" r="2.2" fill="#630c16" opacity="0.6" />
+        <circle cx="70" cy="10" r="2.2" fill="#630c16" opacity="0.58" />
+        <circle cx="10" cy="70" r="2.2" fill="#630c16" opacity="0.58" />
+      </g>
+
+      <!-- Baby's Breath Sprig -->
+      <g id="icon-babys-breath" viewBox="0 0 120 120">
+        <path
+          d="M12 112 C28 84, 52 56, 86 22 M36 82 C30 66, 26 52, 22 40 M50 66 C64 62, 76 58, 92 50 M66 44 C64 30, 62 20, 60 10 M38 78 C52 80, 66 84, 78 90"
+          fill="none" stroke="#5d6949" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+        <g fill="#fffdf7" stroke="#d9d1c2" stroke-width="0.9">
+          <circle cx="88" cy="20" r="6" />
+          <circle cx="78" cy="14" r="4.5" />
+          <circle cx="60" cy="12" r="5" />
+          <circle cx="68" cy="24" r="4.2" />
+          <circle cx="94" cy="36" r="4.5" />
+          <circle cx="92" cy="50" r="5.5" />
+          <circle cx="76" cy="56" r="4.8" />
+          <circle cx="22" cy="40" r="5.2" />
+          <circle cx="30" cy="48" r="4.2" />
+          <circle cx="42" cy="36" r="4.5" />
+          <circle cx="78" cy="90" r="4.5" />
+          <circle cx="62" cy="82" r="4" />
+          <circle cx="46" cy="56" r="4.6" />
+          <circle cx="26" cy="64" r="4" />
         </g>
-
-        <linearGradient id="bowGradL" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#b4222f" />
-          <stop offset="55%" stop-color="#7c0e18" />
-          <stop offset="100%" stop-color="#4d060c" />
-        </linearGradient>
-        <linearGradient id="bowGradR" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#b4222f" />
-          <stop offset="55%" stop-color="#7c0e18" />
-          <stop offset="100%" stop-color="#4d060c" />
-        </linearGradient>
-
-        <!-- Delicate Scalloped Lace Corner -->
-        <g id="icon-lace-corner" viewBox="0 0 110 110">
-          <path
-            d="M0 0 L92 0 C88 18, 76 18, 72 30 C60 32, 58 46, 46 48 C44 60, 30 62, 28 74 C16 78, 16 90, 0 94 Z"
-            fill="rgba(255,250,242,0.92)"
-          />
-          <circle cx="16" cy="16" r="4" fill="#630c16" opacity="0.82" />
-          <circle cx="34" cy="14" r="3" fill="#630c16" opacity="0.72" />
-          <circle cx="14" cy="34" r="3" fill="#630c16" opacity="0.72" />
-          <circle cx="32" cy="32" r="3.5" fill="#630c16" opacity="0.76" />
-          <circle cx="52" cy="16" r="2.6" fill="#630c16" opacity="0.65" />
-          <circle cx="16" cy="52" r="2.6" fill="#630c16" opacity="0.65" />
-          <circle cx="48" cy="34" r="2.2" fill="#630c16" opacity="0.6" />
-          <circle cx="34" cy="48" r="2.2" fill="#630c16" opacity="0.6" />
-          <circle cx="70" cy="10" r="2.2" fill="#630c16" opacity="0.58" />
-          <circle cx="10" cy="70" r="2.2" fill="#630c16" opacity="0.58" />
+        <g fill="#e5d49c">
+          <circle cx="88" cy="20" r="1.4" />
+          <circle cx="60" cy="12" r="1.3" />
+          <circle cx="92" cy="50" r="1.3" />
+          <circle cx="22" cy="40" r="1.3" />
+          <circle cx="46" cy="56" r="1.2" />
         </g>
+      </g>
 
-        <!-- Baby's Breath Sprig -->
-        <g id="icon-babys-breath" viewBox="0 0 120 120">
-          <path
-            d="M12 112 C28 84, 52 56, 86 22 M36 82 C30 66, 26 52, 22 40 M50 66 C64 62, 76 58, 92 50 M66 44 C64 30, 62 20, 60 10 M38 78 C52 80, 66 84, 78 90"
-            fill="none"
-            stroke="#5d6949"
-            stroke-width="2"
-            stroke-linecap="round"
-            opacity="0.85"
-          />
-          <g fill="#fffdf7" stroke="#d9d1c2" stroke-width="0.9">
-            <circle cx="88" cy="20" r="6" />
-            <circle cx="78" cy="14" r="4.5" />
-            <circle cx="60" cy="12" r="5" />
-            <circle cx="68" cy="24" r="4.2" />
-            <circle cx="94" cy="36" r="4.5" />
-            <circle cx="92" cy="50" r="5.5" />
-            <circle cx="76" cy="56" r="4.8" />
-            <circle cx="22" cy="40" r="5.2" />
-            <circle cx="30" cy="48" r="4.2" />
-            <circle cx="42" cy="36" r="4.5" />
-            <circle cx="78" cy="90" r="4.5" />
-            <circle cx="62" cy="82" r="4" />
-            <circle cx="46" cy="56" r="4.6" />
-            <circle cx="26" cy="64" r="4" />
-          </g>
-          <g fill="#e5d49c">
-            <circle cx="88" cy="20" r="1.4" />
-            <circle cx="60" cy="12" r="1.3" />
-            <circle cx="92" cy="50" r="1.3" />
-            <circle cx="22" cy="40" r="1.3" />
-            <circle cx="46" cy="56" r="1.2" />
-          </g>
-        </g>
+      <!-- Hand-drawn Sparkle Star -->
+      <g id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="currentColor" />
+      </g>
+    </defs>
+  </svg>
 
-        <!-- Hand-drawn Sparkle Star -->
-        <g id="icon-sparkle" viewBox="0 0 24 24">
-          <path
-            d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z"
-            fill="currentColor"
-          />
-        </g>
-      </defs>
-    </svg>
+  <!-- Sticky Slim Burgundy Navigation Ribbon -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#paaro">Paaro</a>
+        <a href="#letters">Letters</a>
+        <a href="#plans">2027 Plans</a>
+      </nav>
+      <button class="nav-toast-btn" id="navSparkleBtn" type="button" title="Throw sparkles!"
+        aria-label="Throw New Year sparkles">
+        ✦ Celebrate
+      </button>
+    </div>
+  </header>
 
-    <!-- Sticky Slim Burgundy Navigation Ribbon -->
-    <header class="site-nav" id="siteNav">
-      <div class="nav-inner">
-        <nav class="nav-links" aria-label="Page sections">
-          <a href="#paaro">Paaro</a>
-          <a href="#letters">Letters</a>
-          <a href="#plans">2027 Plans</a>
-        </nav>
-        <button
-          class="nav-toast-btn"
-          id="navSparkleBtn"
-          type="button"
-          title="Throw sparkles!"
-          aria-label="Throw New Year sparkles"
-        >
-          ✦ Celebrate
-        </button>
-      </div>
-    </header>
-
-    <main id="top">
-      <!-- ===============================================================
+  <main id="top">
+    <!-- ===============================================================
            HERO — WAX-SEALED ENVELOPE REVEAL
            =============================================================== -->
-      <section class="hero" aria-label="Happy New Year Envelope">
-        <div class="lace-corner lace-tl" aria-hidden="true">
-          <svg viewBox="0 0 110 110"><use href="#icon-lace-corner" /></svg>
-        </div>
-        <div class="lace-corner lace-tr" aria-hidden="true">
-          <svg viewBox="0 0 110 110"><use href="#icon-lace-corner" /></svg>
-        </div>
-        <div class="lace-corner lace-bl" aria-hidden="true">
-          <svg viewBox="0 0 110 110"><use href="#icon-lace-corner" /></svg>
-        </div>
-        <div class="lace-corner lace-br" aria-hidden="true">
-          <svg viewBox="0 0 110 110"><use href="#icon-lace-corner" /></svg>
-        </div>
+    <section class="hero" aria-label="Happy New Year Envelope">
+      <div class="lace-corner lace-tl" aria-hidden="true">
+        <svg viewBox="0 0 110 110">
+          <use href="#icon-lace-corner" />
+        </svg>
+      </div>
+      <div class="lace-corner lace-tr" aria-hidden="true">
+        <svg viewBox="0 0 110 110">
+          <use href="#icon-lace-corner" />
+        </svg>
+      </div>
+      <div class="lace-corner lace-bl" aria-hidden="true">
+        <svg viewBox="0 0 110 110">
+          <use href="#icon-lace-corner" />
+        </svg>
+      </div>
+      <div class="lace-corner lace-br" aria-hidden="true">
+        <svg viewBox="0 0 110 110">
+          <use href="#icon-lace-corner" />
+        </svg>
+      </div>
 
-        <p class="hero-eyebrow" id="heroDateLabel">01 · 01 · 2027</p>
+      <p class="hero-eyebrow" id="heroDateLabel">01 · 01 · 2027</p>
 
-        <div class="envelope-stage">
-          <div class="envelope" id="heroEnvelope" role="button" tabindex="0" aria-expanded="false" aria-label="Open your New Year envelope">
-            <!-- Back body -->
-            <div class="env-back"></div>
+      <div class="envelope-stage">
+        <div class="envelope" id="heroEnvelope" role="button" tabindex="0" aria-expanded="false"
+          aria-label="Open your New Year envelope">
+          <!-- Back body -->
+          <div class="env-back"></div>
 
-            <!-- Rising Parchment Card -->
-            <div class="env-letter" aria-hidden="true">
-              <div class="env-letter-border">
-                <span class="env-letter-kicker">for my favorite person</span>
-                <h1 class="env-letter-title" id="heroHeadline">Happy New Year, Paaro</h1>
-                <p class="env-letter-sub" id="heroSubline">
-                  A little corner of the internet, sealed with love for our 2027
-                </p>
-                <p class="env-letter-from" id="heroSender">From Yours Always</p>
-              </div>
+          <!-- Rising Parchment Card -->
+          <div class="env-letter" aria-hidden="true">
+            <div class="env-letter-border">
+              <span class="env-letter-kicker">for my favorite person</span>
+              <h1 class="env-letter-title" id="heroHeadline">Happy New Year, Paaro</h1>
+              <p class="env-letter-sub" id="heroSubline">
+                a lil reminder, that your bf loves you.
+              </p>
+              <p class="env-letter-from" id="heroSender">From Your Man, Mr.Chad</p>
             </div>
-
-            <!-- Front folds -->
-            <div class="env-flap-left"></div>
-            <div class="env-flap-right"></div>
-            <div class="env-flap-bottom"></div>
-
-            <!-- Top triangular flap -->
-            <div class="env-flap-top"></div>
-
-            <!-- Baby's breath sprig -->
-            <svg class="env-sprig" viewBox="0 0 120 120" aria-hidden="true">
-              <use href="#icon-babys-breath" />
-            </svg>
-
-            <!-- Vintage Rose Postage Stamp -->
-            <div class="postage-stamp stamp-rose" aria-hidden="true">
-              <div class="stamp-inner">
-                <svg viewBox="0 0 48 56" class="stamp-art">
-                  <path d="M24 28 C23 36, 20 44, 18 52" stroke="#5c6e46" stroke-width="2" fill="none" />
-                  <path d="M21 38 C15 36, 12 34, 11 32 C16 32, 19 34, 21 38 Z" fill="#6b7f52" />
-                  <path d="M22 41 C28 38, 32 36, 34 34 C29 34, 25 37, 22 41 Z" fill="#6b7f52" />
-                  <circle cx="24" cy="20" r="10" fill="#a8202c" />
-                  <path d="M18 17 C20 11, 29 12, 29 19 C29 24, 21 25, 19 20" stroke="#f6cfd2" stroke-width="1.4" fill="none" />
-                  <path d="M21 19 C22 15, 27 16, 26 20" stroke="#f6cfd2" stroke-width="1.2" fill="none" />
-                </svg>
-                <span class="stamp-val">2027</span>
-              </div>
-            </div>
-
-            <!-- Vintage Heart Postage Stamp -->
-            <div class="postage-stamp stamp-heart" aria-hidden="true">
-              <div class="stamp-inner">
-                <svg viewBox="0 0 48 48" class="stamp-art">
-                  <path
-                    d="M24 40 C24 40 8 29 8 17 C8 11 13 7 18 7 C21 7 23 9 24 12 C25 9 27 7 30 7 C35 7 40 11 40 17 C40 29 24 40 24 40 Z"
-                    fill="#9f1d29"
-                  />
-                  <path d="M14 15 C14 12 16 10 18 10" stroke="#f6c7ca" stroke-width="2" stroke-linecap="round" fill="none" />
-                </svg>
-                <span class="stamp-val">I ♥ U</span>
-              </div>
-            </div>
-
-            <!-- Glossy Red Wax Seal Button -->
-            <span class="wax-seal env-seal" aria-hidden="true">
-              <span class="wax-seal-ring">
-                <span class="wax-heart">♥</span>
-              </span>
-            </span>
           </div>
-        </div>
 
-        <div class="hero-actions">
-          <button type="button" class="btn-wax-primary" id="openEnvelopeBtn">
-            Break the Seal &amp; Open
-          </button>
-          <p class="hero-note" id="heroNote">
-            Before the clock strikes twelve, I wanted to tuck a few letters, dreams, songs, and plans into an envelope just for you.
-          </p>
-          <a href="#paaro" class="scroll-cue" aria-label="Scroll to Happy New Year Paaro section">
-            <span>scroll inside</span>
-            <span class="scroll-arrow">↓</span>
-          </a>
-        </div>
-      </section>
+          <!-- Front folds -->
+          <div class="env-flap-left"></div>
+          <div class="env-flap-right"></div>
+          <div class="env-flap-bottom"></div>
 
-      <!-- ===============================================================
+          <!-- Top triangular flap -->
+          <div class="env-flap-top"></div>
+
+          <!-- Baby's breath sprig -->
+          <svg class="env-sprig" viewBox="0 0 120 120" aria-hidden="true">
+            <use href="#icon-babys-breath" />
+          </svg>
+
+          <!-- Vintage Rose Postage Stamp -->
+          <div class="postage-stamp stamp-rose" aria-hidden="true">
+            <div class="stamp-inner">
+              <svg viewBox="0 0 48 56" class="stamp-art">
+                <path d="M24 28 C23 36, 20 44, 18 52" stroke="#5c6e46" stroke-width="2" fill="none" />
+                <path d="M21 38 C15 36, 12 34, 11 32 C16 32, 19 34, 21 38 Z" fill="#6b7f52" />
+                <path d="M22 41 C28 38, 32 36, 34 34 C29 34, 25 37, 22 41 Z" fill="#6b7f52" />
+                <circle cx="24" cy="20" r="10" fill="#a8202c" />
+                <path d="M18 17 C20 11, 29 12, 29 19 C29 24, 21 25, 19 20" stroke="#f6cfd2" stroke-width="1.4"
+                  fill="none" />
+                <path d="M21 19 C22 15, 27 16, 26 20" stroke="#f6cfd2" stroke-width="1.2" fill="none" />
+              </svg>
+              <span class="stamp-val">2027</span>
+            </div>
+          </div>
+
+          <!-- Vintage Heart Postage Stamp -->
+          <div class="postage-stamp stamp-heart" aria-hidden="true">
+            <div class="stamp-inner">
+              <svg viewBox="0 0 48 48" class="stamp-art">
+                <path
+                  d="M24 40 C24 40 8 29 8 17 C8 11 13 7 18 7 C21 7 23 9 24 12 C25 9 27 7 30 7 C35 7 40 11 40 17 C40 29 24 40 24 40 Z"
+                  fill="#9f1d29" />
+                <path d="M14 15 C14 12 16 10 18 10" stroke="#f6c7ca" stroke-width="2" stroke-linecap="round"
+                  fill="none" />
+              </svg>
+              <span class="stamp-val">I ♥ U</span>
+            </div>
+          </div>
+
+          <!-- Glossy Red Wax Seal Button -->
+          <span class="wax-seal env-seal" aria-hidden="true">
+            <span class="wax-seal-ring">
+              <span class="wax-heart">♥</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-wax-primary" id="openEnvelopeBtn">
+          Break the Seal &amp; Open
+        </button>
+        <p class="hero-note" id="heroNote">
+          Happy new year baby, I wanted to tuck a few letters, songs, and plans into an envelope just for you, hoping
+          you have a good one.
+        </p>
+        <a href="#paaro" class="scroll-cue" aria-label="Scroll to Happy New Year Paaro section">
+          <span>scroll inside</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===============================================================
            SECTION 1 — HAPPY NEW YEAR, PAARO
            =============================================================== -->
-      <section class="section section-cream-frame" id="paaro">
-        <div class="card-velvet-outer">
-          <div class="card-parchment paaro-card">
-            <svg class="corner-bow bow-tl" viewBox="0 0 120 76" aria-hidden="true">
-              <use href="#icon-bow" />
-            </svg>
-            <div class="postage-stamp stamp-card-tr" aria-hidden="true">
-              <div class="stamp-inner">
-                <svg viewBox="0 0 48 48" class="stamp-art">
-                  <path
-                    d="M24 39 C24 39 9 29 9 17 C9 11 13 8 18 8 C21 8 23 10 24 12 C25 10 27 8 30 8 C35 8 39 11 39 17 C39 29 24 39 24 39 Z"
-                    fill="#9f1d29"
-                  />
-                </svg>
-                <span class="stamp-val">PAARO</span>
-              </div>
+    <section class="section section-cream-frame" id="paaro">
+      <div class="card-velvet-outer">
+        <div class="card-parchment paaro-card">
+          <svg class="corner-bow bow-tl" viewBox="0 0 120 76" aria-hidden="true">
+            <use href="#icon-bow" />
+          </svg>
+          <div class="postage-stamp stamp-card-tr" aria-hidden="true">
+            <div class="stamp-inner">
+              <svg viewBox="0 0 48 48" class="stamp-art">
+                <path
+                  d="M24 39 C24 39 9 29 9 17 C9 11 13 8 18 8 C21 8 23 10 24 12 C25 10 27 8 30 8 C35 8 39 11 39 17 C39 29 24 39 24 39 Z"
+                  fill="#9f1d29" />
+              </svg>
+              <span class="stamp-val">PAARO</span>
             </div>
+          </div>
 
-            <div class="editorial-meta">
-              <span>01</span>
-              <span class="ribbon-pill" id="paaroEyebrow">my favorite chapter</span>
-              <span>27</span>
-            </div>
+          <div class="editorial-meta">
+            <span>01</span>
+            <span class="ribbon-pill" id="paaroEyebrow">my favorite chapter</span>
+            <span>27</span>
+          </div>
 
-            <h2 class="script-title paaro-title" id="paaroHeading">Happy New Year, Paaro</h2>
-            <p class="editorial-intro" id="paaroIntro"></p>
+          <h2 class="script-title paaro-title" id="paaroHeading">Happy New Year, Paaro</h2>
+          <p class="editorial-intro" id="paaroIntro"></p>
 
-            <!-- Cute Twine Yes/No Hanging Tag (Image 7 inspiration) -->
-            <div class="hanging-tag-wrap">
-              <div class="twine-knot" aria-hidden="true"></div>
-              <div class="hanging-tag">
-                <p class="tag-question" id="tagQuestion">
-                  Would you like to see what I planned for our 2027?
-                </p>
-                <div class="tag-buttons" id="tagButtons">
-                  <button type="button" class="tag-btn tag-yes" id="tagYesBtn">Yes ♥</button>
-                  <button type="button" class="tag-btn tag-no" id="tagNoBtn">No</button>
-                </div>
-                <p class="tag-reply" id="tagReply" aria-live="polite"></p>
+          <!-- Cute Twine Yes/No Hanging Tag (Image 7 inspiration) -->
+          <div class="hanging-tag-wrap">
+            <div class="twine-knot" aria-hidden="true"></div>
+            <div class="hanging-tag">
+              <p class="tag-question" id="tagQuestion">
+                Would you like to see what I planned for our 2027?
+              </p>
+              <div class="tag-buttons" id="tagButtons">
+                <button type="button" class="tag-btn tag-yes" id="tagYesBtn">Yes ♥</button>
+                <button type="button" class="tag-btn tag-no" id="tagNoBtn">No</button>
               </div>
+              <p class="tag-reply" id="tagReply" aria-live="polite"></p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===============================================================
+    <!-- ===============================================================
            SECTION 2 — TWO LETTERS FOR YOU
            =============================================================== -->
-      <section class="section section-burgundy" id="letters">
-        <div class="section-heading-light">
-          <span class="eyebrow-light">sealed with love</span>
-          <h2 class="script-title light" id="lettersTitle">Two Letters For You</h2>
-          <p class="subtitle-light" id="lettersSubtitle">
-            because I know how much you love keeping words on paper
-          </p>
-        </div>
+    <section class="section section-burgundy" id="letters">
+      <div class="section-heading-light">
+        <span class="eyebrow-light">sealed with love</span>
+        <h2 class="script-title light" id="lettersTitle">Two Letters For You</h2>
+        <p class="subtitle-light" id="lettersSubtitle">
+          because I know how much you love letters, an E- letter just for your eyes forever.
+        </p>
+      </div>
 
-        <div class="letters-stack">
-          <!-- FIRST LETTER: "A Not So Love Letter" — Inside Its Own Wax-Sealed Envelope -->
-          <article class="letter-envelope-wrap" id="letterTwoWrap">
-            <!-- Closed Envelope Cover for A Not So Love Letter -->
-            <div class="nb-envelope-card" id="l2EnvelopeCover">
-              <div class="nb-env-flap" aria-hidden="true"></div>
-              <div class="nb-env-stamp" aria-hidden="true">
-                <span>01·01</span>
-                <strong>2027</strong>
+      <div class="letters-stack">
+        <!-- FIRST LETTER: "A Not So Love Letter" — Inside Its Own Wax-Sealed Envelope -->
+        <article class="letter-envelope-wrap" id="letterTwoWrap">
+          <!-- Closed Envelope Cover for A Not So Love Letter -->
+          <div class="nb-envelope-card" id="l2EnvelopeCover">
+            <div class="nb-env-flap" aria-hidden="true"></div>
+            <div class="nb-env-stamp" aria-hidden="true">
+              <span>01·01</span>
+              <strong>2027</strong>
+            </div>
+            <div class="nb-env-body">
+              <span class="ribbon-pill small">Letter I · Open This First</span>
+              <h3 class="nb-env-title">A Not So Love Letter</h3>
+              <p class="nb-env-sub">written with love for my paaro</p>
+              <button type="button" class="letter-seal-btn" id="l2OpenBtn" aria-expanded="false"
+                aria-controls="letterTwoCard">
+                <span class="wax-seal wax-md">
+                  <span class="wax-seal-ring"><span class="wax-heart">♥</span></span>
+                </span>
+                <span class="l1-open-label">Tap the wax seal to open</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed Spiral Graph-Paper Notebook Zine -->
+          <div class="letter-two-notebook" id="letterTwoCard" hidden>
+            <!-- Spiral Wire Rings -->
+            <div class="spiral-rings" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+
+            <div class="nb-header">
+              <div class="nb-date-row">
+                <span class="nb-label">date</span>
+                <span class="nb-hand-date" id="l2Date">01/01/2027</span>
               </div>
-              <div class="nb-env-body">
-                <span class="ribbon-pill small">Letter I · Open This First</span>
-                <h3 class="nb-env-title">A Not So Love Letter</h3>
-                <p class="nb-env-sub">tucked inside a graph-paper envelope, just for Paaro</p>
-                <button type="button" class="letter-seal-btn" id="l2OpenBtn" aria-expanded="false" aria-controls="letterTwoCard">
-                  <span class="wax-seal wax-md">
-                    <span class="wax-seal-ring"><span class="wax-heart">♥</span></span>
-                  </span>
-                  <span class="l1-open-label">Tap the wax seal to open</span>
-                </button>
+              <div class="nb-days" id="l2Days" aria-label="Days of the week">
+                <span>m</span><span>t</span><span>w</span><span>t</span><span
+                  class="day-circled">f</span><span>s</span><span>s</span>
               </div>
             </div>
 
-            <!-- Revealed Spiral Graph-Paper Notebook Zine -->
-            <div class="letter-two-notebook" id="letterTwoCard" hidden>
-              <!-- Spiral Wire Rings -->
-              <div class="spiral-rings" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span>
-              </div>
+            <div class="nb-title-strip">
+              <span class="nb-title-meta">title</span>
+            </div>
 
-              <div class="nb-header">
-                <div class="nb-date-row">
-                  <span class="nb-label">date</span>
-                  <span class="nb-hand-date" id="l2Date">01/01/2027</span>
+            <div class="nb-hero-row">
+              <div class="nb-title-block">
+                <div class="nb-doodle-top">
+                  <span class="nb-sketch-a" id="l2TitleTop">A NOT SO</span>
+                  <span class="nb-smiley" aria-hidden="true">☺</span>
                 </div>
-                <div class="nb-days" id="l2Days" aria-label="Days of the week">
-                  <span>m</span><span>t</span><span>w</span><span>t</span><span class="day-circled">f</span><span>s</span><span>s</span>
-                </div>
-              </div>
+                <h3 class="nb-sketch-main" id="l2TitleMain">LOVE LETTER</h3>
+                <div class="nb-stamp-num" id="l2StampNum">2027</div>
 
-              <div class="nb-title-strip">
-                <span class="nb-title-meta">title</span>
-              </div>
-
-              <div class="nb-hero-row">
-                <div class="nb-title-block">
-                  <div class="nb-doodle-top">
-                    <span class="nb-sketch-a" id="l2TitleTop">A NOT SO</span>
-                    <span class="nb-smiley" aria-hidden="true">☺</span>
-                  </div>
-                  <h3 class="nb-sketch-main" id="l2TitleMain">LOVE LETTER</h3>
-                  <div class="nb-stamp-num" id="l2StampNum">2027</div>
-
-                  <!-- Cute Hand-drawn Record Player & Stick Couple Doodle -->
-                  <svg class="nb-doodles" viewBox="0 0 260 110" aria-hidden="true">
-                    <!-- Couple -->
-                    <g stroke="#2a1618" stroke-width="2" fill="none" stroke-linecap="round">
-                      <circle cx="32" cy="56" r="10" />
-                      <path d="M22 52 C26 44, 38 44, 42 52" fill="#2a1618" />
-                      <path d="M32 66 L32 94 M22 76 L42 74 M26 94 L24 106 M38 94 L40 106" />
-                      <circle cx="58" cy="64" r="9" />
-                      <path d="M49 62 C52 54, 64 54, 67 64 L69 72 L48 72 Z" fill="#2a1618" />
-                      <path d="M51 73 L46 92 L70 92 L65 73 Z" />
-                      <path d="M54 92 L54 106 M62 92 L62 106" />
-                      <!-- Speech bubble -->
-                      <rect x="64" y="14" rx="12" ry="12" width="90" height="30" fill="#fffdf8" stroke="#2a1618" stroke-width="1.5" />
-                      <text x="109" y="33" font-family="Patrick Hand, cursive" font-size="11.5" text-anchor="middle" fill="#2a1618" stroke="none">be my 2027?</text>
-                      <!-- Tiny reply -->
-                      <rect x="78" y="54" rx="10" ry="10" width="46" height="22" fill="#fffdf8" stroke="#2a1618" stroke-width="1.5" />
-                      <text x="101" y="69" font-family="Patrick Hand, cursive" font-size="11" text-anchor="middle" fill="#2a1618" stroke="none">yes ♥</text>
-                    </g>
-                    <!-- Sketchy Turntable -->
-                    <g transform="translate(154,28)" stroke="#2a1618" stroke-width="1.6" fill="none" stroke-linecap="round">
-                      <path d="M6 26 L56 16 L84 34 L34 46 Z" fill="#fdfaf3" />
-                      <path d="M6 26 L6 42 L34 60 L34 46" />
-                      <path d="M34 60 L84 48 L84 34" />
-                      <ellipse cx="44" cy="31" rx="16" ry="8" fill="#2a1618" />
-                      <ellipse cx="44" cy="31" rx="4" ry="2" fill="#f7e4e6" />
-                      <path d="M68 24 L54 32" stroke-width="2" />
-                      <path d="M12 10 L16 6 M18 14 L22 10" />
-                      <text x="4" y="14" font-size="12" fill="#2a1618" stroke="none">♪</text>
-                      <text x="26" y="8" font-size="10" fill="#2a1618" stroke="none">♫</text>
-                    </g>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Hand-written Highlighted Body -->
-              <div class="nb-body" id="l2Body"></div>
-
-              <div class="nb-footer">
-                <span class="nb-footer-note" id="l2FooterNote"></span>
-                <svg class="nb-fp-heart" viewBox="0 0 60 56" aria-hidden="true">
-                  <path
-                    d="M30 50 C30 50 6 34 6 18 C6 9 13 4 20 4 C25 4 28 7 30 11 C32 7 35 4 40 4 C47 4 54 9 54 18 C54 34 30 50 30 50 Z"
-                    fill="#f3e7ea"
-                    stroke="#3a1b1f"
-                    stroke-width="2"
-                  />
-                  <path d="M18 18 C18 12 24 11 26 17 C28 24 20 28 24 36 M32 14 C38 11 44 16 40 26 C37 33 32 37 30 42 M13 21 C12 28 19 36 27 43" stroke="#5e2a30" stroke-width="1.2" fill="none" opacity="0.65" />
+                <!-- Cute Hand-drawn Record Player & Stick Couple Doodle -->
+                <svg class="nb-doodles" viewBox="0 0 260 110" aria-hidden="true">
+                  <!-- Couple -->
+                  <g stroke="#2a1618" stroke-width="2" fill="none" stroke-linecap="round">
+                    <circle cx="32" cy="56" r="10" />
+                    <path d="M22 52 C26 44, 38 44, 42 52" fill="#2a1618" />
+                    <path d="M32 66 L32 94 M22 76 L42 74 M26 94 L24 106 M38 94 L40 106" />
+                    <circle cx="58" cy="64" r="9" />
+                    <path d="M49 62 C52 54, 64 54, 67 64 L69 72 L48 72 Z" fill="#2a1618" />
+                    <path d="M51 73 L46 92 L70 92 L65 73 Z" />
+                    <path d="M54 92 L54 106 M62 92 L62 106" />
+                    <!-- Speech bubble -->
+                    <rect x="64" y="14" rx="12" ry="12" width="90" height="30" fill="#fffdf8" stroke="#2a1618"
+                      stroke-width="1.5" />
+                    <text x="109" y="33" font-family="Patrick Hand, cursive" font-size="11.5" text-anchor="middle"
+                      fill="#2a1618" stroke="none">be my 2027?</text>
+                    <!-- Tiny reply -->
+                    <rect x="78" y="54" rx="10" ry="10" width="46" height="22" fill="#fffdf8" stroke="#2a1618"
+                      stroke-width="1.5" />
+                    <text x="101" y="69" font-family="Patrick Hand, cursive" font-size="11" text-anchor="middle"
+                      fill="#2a1618" stroke="none">yes ♥</text>
+                  </g>
+                  <!-- Sketchy Turntable -->
+                  <g transform="translate(154,28)" stroke="#2a1618" stroke-width="1.6" fill="none"
+                    stroke-linecap="round">
+                    <path d="M6 26 L56 16 L84 34 L34 46 Z" fill="#fdfaf3" />
+                    <path d="M6 26 L6 42 L34 60 L34 46" />
+                    <path d="M34 60 L84 48 L84 34" />
+                    <ellipse cx="44" cy="31" rx="16" ry="8" fill="#2a1618" />
+                    <ellipse cx="44" cy="31" rx="4" ry="2" fill="#f7e4e6" />
+                    <path d="M68 24 L54 32" stroke-width="2" />
+                    <path d="M12 10 L16 6 M18 14 L22 10" />
+                    <text x="4" y="14" font-size="12" fill="#2a1618" stroke="none">♪</text>
+                    <text x="26" y="8" font-size="10" fill="#2a1618" stroke="none">♫</text>
+                  </g>
                 </svg>
               </div>
-              <div class="letter-fold-row">
-                <button type="button" class="text-link-btn" id="l2FoldBtn">Tap letter to close ↑</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- SECOND LETTER: Matching Spiral Graph-Paper Notebook Zine -->
-          <article class="letter-envelope-wrap" id="letterOneWrap">
-            <!-- Closed Envelope Cover for Letter II -->
-            <div class="nb-envelope-card" id="l1EnvelopeCover">
-              <div class="nb-env-flap" aria-hidden="true"></div>
-              <div class="nb-env-stamp" aria-hidden="true">
-                <span>31·12</span>
-                <strong>2026</strong>
-              </div>
-              <div class="nb-env-body">
-                <span class="ribbon-pill small" id="l1Badge">Letter II · Open This Next</span>
-                <h3 class="nb-env-title" id="l1CoverTitle">Everything You Were To My Year</h3>
-                <p class="nb-env-sub">a second notebook page, saved just for Paaro</p>
-                <button type="button" class="letter-seal-btn" id="l1OpenBtn" aria-expanded="false" aria-controls="letterOneCard">
-                  <span class="wax-seal wax-md">
-                    <span class="wax-seal-ring"><span class="wax-heart">♥</span></span>
-                  </span>
-                  <span class="l1-open-label">Tap the wax seal to open</span>
-                </button>
-              </div>
             </div>
 
-            <!-- Revealed Spiral Graph-Paper Notebook Zine -->
-            <div class="letter-two-notebook" id="letterOneCard" hidden>
-              <!-- Spiral Wire Rings -->
-              <div class="spiral-rings" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span>
+            <!-- Hand-written Highlighted Body -->
+            <div class="nb-body" id="l2Body"></div>
+
+            <div class="nb-footer">
+              <span class="nb-footer-note" id="l2FooterNote"></span>
+              <svg class="nb-fp-heart" viewBox="0 0 60 56" aria-hidden="true">
+                <path
+                  d="M30 50 C30 50 6 34 6 18 C6 9 13 4 20 4 C25 4 28 7 30 11 C32 7 35 4 40 4 C47 4 54 9 54 18 C54 34 30 50 30 50 Z"
+                  fill="#f3e7ea" stroke="#3a1b1f" stroke-width="2" />
+                <path
+                  d="M18 18 C18 12 24 11 26 17 C28 24 20 28 24 36 M32 14 C38 11 44 16 40 26 C37 33 32 37 30 42 M13 21 C12 28 19 36 27 43"
+                  stroke="#5e2a30" stroke-width="1.2" fill="none" opacity="0.65" />
+              </svg>
+            </div>
+            <div class="letter-fold-row">
+              <button type="button" class="text-link-btn" id="l2FoldBtn">Tap letter to close ↑</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECOND LETTER: Matching Spiral Graph-Paper Notebook Zine -->
+        <article class="letter-envelope-wrap" id="letterOneWrap">
+          <!-- Closed Envelope Cover for Letter II -->
+          <div class="nb-envelope-card" id="l1EnvelopeCover">
+            <div class="nb-env-flap" aria-hidden="true"></div>
+            <div class="nb-env-stamp" aria-hidden="true">
+              <span>31·12</span>
+              <strong>2026</strong>
+            </div>
+            <div class="nb-env-body">
+              <span class="ribbon-pill small" id="l1Badge">Letter II · Open This Next</span>
+              <h3 class="nb-env-title" id="l1CoverTitle">Everything You Were To My Year</h3>
+              <p class="nb-env-sub">written with love for my paaro</p>
+              <button type="button" class="letter-seal-btn" id="l1OpenBtn" aria-expanded="false"
+                aria-controls="letterOneCard">
+                <span class="wax-seal wax-md">
+                  <span class="wax-seal-ring"><span class="wax-heart">♥</span></span>
+                </span>
+                <span class="l1-open-label">Tap the wax seal to open</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed Spiral Graph-Paper Notebook Zine -->
+          <div class="letter-two-notebook" id="letterOneCard" hidden>
+            <!-- Spiral Wire Rings -->
+            <div class="spiral-rings" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
+            </div>
+
+            <div class="nb-header">
+              <div class="nb-date-row">
+                <span class="nb-label">date</span>
+                <span class="nb-hand-date" id="l1Date">December 31, 2026</span>
               </div>
-
-              <div class="nb-header">
-                <div class="nb-date-row">
-                  <span class="nb-label">date</span>
-                  <span class="nb-hand-date" id="l1Date">December 31, 2026</span>
-                </div>
-                <div class="nb-days" aria-label="Days of the week">
-                  <span>m</span><span>t</span><span>w</span><span class="day-circled">t</span><span>f</span><span>s</span><span>s</span>
-                </div>
+              <div class="nb-days" aria-label="Days of the week">
+                <span>m</span><span>t</span><span>w</span><span
+                  class="day-circled">t</span><span>f</span><span>s</span><span>s</span>
               </div>
+            </div>
 
-              <div class="nb-title-strip">
-                <span class="nb-title-meta">title</span>
-              </div>
+            <div class="nb-title-strip">
+              <span class="nb-title-meta">title</span>
+            </div>
 
-              <div class="nb-hero-row">
-                <div class="nb-title-block">
-                  <div class="nb-doodle-top">
-                    <span class="nb-sketch-a">ONE MORE</span>
-                    <span class="nb-smiley" aria-hidden="true">♥</span>
-                  </div>
-                  <h3 class="nb-sketch-main" id="l1Title">Everything You Were To My Year</h3>
-                  <div class="nb-stamp-num">2026 → 27</div>
-
-                  <!-- Cute Hand-drawn Letter & Stars Doodle -->
-                  <svg class="nb-doodles" viewBox="0 0 260 90" aria-hidden="true">
-                    <g stroke="#2a1618" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <!-- Mini notebook envelope -->
-                      <rect x="82" y="20" width="96" height="58" rx="4" fill="#fffdf8" />
-                      <path d="M82 22 L130 54 L178 22" />
-                      <circle cx="130" cy="52" r="8" fill="#8f1420" stroke="#2a1618" stroke-width="1.4" />
-                      <text x="130" y="55.5" font-size="9" text-anchor="middle" fill="#fff" stroke="none">♥</text>
-                      <!-- Little stars & sparkles -->
-                      <path d="M46 28 L49 36 L57 39 L49 42 L46 50 L43 42 L35 39 L43 36 Z" fill="#e3c1d6" />
-                      <path d="M210 24 L212 30 L218 32 L212 34 L210 40 L208 34 L202 32 L208 30 Z" fill="#2a1618" />
-                      <path d="M58 64 L60 69 L65 71 L60 73 L58 78 L56 73 L51 71 L56 69 Z" fill="#2a1618" />
-                      <path d="M202 62 C206 54, 214 58, 210 66" />
-                    </g>
-                  </svg>
+            <div class="nb-hero-row">
+              <div class="nb-title-block">
+                <div class="nb-doodle-top">
+                  <span class="nb-sketch-a">ONE MORE</span>
+                  <span class="nb-smiley" aria-hidden="true">♥</span>
                 </div>
-              </div>
+                <h3 class="nb-sketch-main" id="l1Title">Everything You Were To My Year</h3>
+                <div class="nb-stamp-num">2026 → 27</div>
 
-              <!-- Hand-written Highlighted Body -->
-              <p class="nb-salutation" id="l1Salutation"></p>
-              <div class="nb-body" id="l1Paragraphs"></div>
-
-              <div class="nb-footer">
-                <div class="nb-sign-stack">
-                  <span class="nb-closing-note" id="l1Closing"></span>
-                  <span class="nb-footer-note" id="l1Signature"></span>
-                </div>
-                <svg class="nb-fp-heart" viewBox="0 0 60 56" aria-hidden="true">
-                  <path
-                    d="M30 50 C30 50 6 34 6 18 C6 9 13 4 20 4 C25 4 28 7 30 11 C32 7 35 4 40 4 C47 4 54 9 54 18 C54 34 30 50 30 50 Z"
-                    fill="#f3e7ea"
-                    stroke="#3a1b1f"
-                    stroke-width="2"
-                  />
-                  <path d="M18 18 C18 12 24 11 26 17 C28 24 20 28 24 36 M32 14 C38 11 44 16 40 26 C37 33 32 37 30 42 M13 21 C12 28 19 36 27 43" stroke="#5e2a30" stroke-width="1.2" fill="none" opacity="0.65" />
+                <!-- Cute Hand-drawn Letter & Stars Doodle -->
+                <svg class="nb-doodles" viewBox="0 0 260 90" aria-hidden="true">
+                  <g stroke="#2a1618" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Mini notebook envelope -->
+                    <rect x="82" y="20" width="96" height="58" rx="4" fill="#fffdf8" />
+                    <path d="M82 22 L130 54 L178 22" />
+                    <circle cx="130" cy="52" r="8" fill="#8f1420" stroke="#2a1618" stroke-width="1.4" />
+                    <text x="130" y="55.5" font-size="9" text-anchor="middle" fill="#fff" stroke="none">♥</text>
+                    <!-- Little stars & sparkles -->
+                    <path d="M46 28 L49 36 L57 39 L49 42 L46 50 L43 42 L35 39 L43 36 Z" fill="#e3c1d6" />
+                    <path d="M210 24 L212 30 L218 32 L212 34 L210 40 L208 34 L202 32 L208 30 Z" fill="#2a1618" />
+                    <path d="M58 64 L60 69 L65 71 L60 73 L58 78 L56 73 L51 71 L56 69 Z" fill="#2a1618" />
+                    <path d="M202 62 C206 54, 214 58, 210 66" />
+                  </g>
                 </svg>
               </div>
-              <p class="nb-ps" id="l1Postscript"></p>
-              <div class="letter-fold-row">
-                <button type="button" class="text-link-btn" id="l1FoldBtn">Tap letter to close ↑</button>
-              </div>
             </div>
-          </article>
-        </div>
-      </section>
 
-      <!-- ===============================================================
+            <!-- Hand-written Highlighted Body -->
+            <p class="nb-salutation" id="l1Salutation"></p>
+            <div class="nb-body" id="l1Paragraphs"></div>
+
+            <div class="nb-footer">
+              <div class="nb-sign-stack">
+                <span class="nb-closing-note" id="l1Closing"></span>
+                <span class="nb-footer-note" id="l1Signature"></span>
+              </div>
+              <svg class="nb-fp-heart" viewBox="0 0 60 56" aria-hidden="true">
+                <path
+                  d="M30 50 C30 50 6 34 6 18 C6 9 13 4 20 4 C25 4 28 7 30 11 C32 7 35 4 40 4 C47 4 54 9 54 18 C54 34 30 50 30 50 Z"
+                  fill="#f3e7ea" stroke="#3a1b1f" stroke-width="2" />
+                <path
+                  d="M18 18 C18 12 24 11 26 17 C28 24 20 28 24 36 M32 14 C38 11 44 16 40 26 C37 33 32 37 30 42 M13 21 C12 28 19 36 27 43"
+                  stroke="#5e2a30" stroke-width="1.2" fill="none" opacity="0.65" />
+              </svg>
+            </div>
+            <p class="nb-ps" id="l1Postscript"></p>
+            <div class="letter-fold-row">
+              <button type="button" class="text-link-btn" id="l1FoldBtn">Tap letter to close ↑</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===============================================================
            SECTION 3 — THINGS I WANT TO DO WITH YOU IN 2027
            =============================================================== -->
-      <section class="section section-cream-frame" id="plans">
-        <div class="card-velvet-outer">
-          <div class="card-parchment plans-card">
-            <svg class="corner-bow bow-tr" viewBox="0 0 120 76" aria-hidden="true">
-              <use href="#icon-bow" />
-            </svg>
+    <section class="section section-cream-frame" id="plans">
+      <div class="card-velvet-outer">
+        <div class="card-parchment plans-card">
+          <svg class="corner-bow bow-tr" viewBox="0 0 120 76" aria-hidden="true">
+            <use href="#icon-bow" />
+          </svg>
 
-            <div class="plans-header">
-              <h2 class="script-title">Let's Do Something Together</h2>
-              <span class="ribbon-pill">Our 2027 Bucket List</span>
-              <p class="editorial-intro">
-                Games to lose politely, songs that sound like you, and movies for blanket-fort nights.
-                Tap any card to check it off as we make it happen!
-              </p>
+          <div class="plans-header">
+            <h2 class="script-title">Let's Do Something Together</h2>
+            <span class="ribbon-pill">Our 2027 Bucket List</span>
+            <p class="editorial-intro">
+              Stuff i wanna do with you next year besides kissing you khekhekhe,
+              well imma get a job so its gonna be hard but ig we'll figure it out
+            </p>
 
-              <!-- Interactive Progress Pill -->
-              <div class="progress-badge" aria-live="polite">
-                <span class="pb-heart">♥</span>
-                <span id="progressText">0 of 8 memories ticked</span>
-              </div>
-
-              <!-- Filter Tabs -->
-              <div class="filter-tabs" role="tablist" aria-label="Filter 2027 plans">
-                <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-                <button type="button" class="filter-tab" data-filter="games" role="tab" aria-selected="false">🎮 Games</button>
-                <button type="button" class="filter-tab" data-filter="music" role="tab" aria-selected="false">🎵 Music</button>
-                <button type="button" class="filter-tab" data-filter="movies" role="tab" aria-selected="false">🎬 Movies</button>
-              </div>
+            <!-- Interactive Progress Pill -->
+            <div class="progress-badge" aria-live="polite">
+              <span class="pb-heart">♥</span>
+              <span id="progressText">0 of 8 memories ticked</span>
             </div>
 
-            <!-- VERTICAL BAND 1: GAMES (Blush Gingham Scrapbook Band) -->
-            <div class="plan-group games-band" data-category="games" id="games">
-              <div class="plan-group-head">
-                <h3 class="script-subtitle">Games We'll Play</h3>
-                <span class="mono-tag">co-op · cozy · late nights</span>
-              </div>
-              <div class="games-grid" id="gamesGrid"></div>
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" role="tablist" aria-label="Filter 2027 plans">
+              <button type="button" class="filter-tab is-active" data-filter="all" role="tab"
+                aria-selected="true">All</button>
+              <button type="button" class="filter-tab" data-filter="games" role="tab" aria-selected="false">🎮
+                Games</button>
+              <button type="button" class="filter-tab" data-filter="music" role="tab" aria-selected="false">🎵
+                Music</button>
+              <button type="button" class="filter-tab" data-filter="movies" role="tab" aria-selected="false">🎬
+                Movies</button>
             </div>
+          </div>
 
-            <!-- VERTICAL BAND 2: MOVIES (Moody Velvet Cinema Band) -->
-            <div class="plan-group movies-band" data-category="movies" id="movies">
-              <div class="plan-group-head light-head">
-                <h3 class="script-subtitle light-script">Movies We'll Watch Together</h3>
-                <span class="mono-tag light-mono">admit two · paaro &amp; me</span>
-              </div>
-              <div class="movies-grid" id="moviesGrid"></div>
+          <!-- VERTICAL BAND 1: GAMES (Blush Gingham Scrapbook Band) -->
+          <div class="plan-group games-band" data-category="games" id="games">
+            <div class="plan-group-head">
+              <h3 class="script-subtitle">Games We'll Play</h3>
+              <span class="mono-tag">co-op · cozy · late nights</span>
             </div>
+            <div class="games-grid" id="gamesGrid"></div>
+          </div>
 
-            <!-- VERTICAL BAND 3: MUSIC (Bold Burgundy Vinyl Gallery Frame) -->
-            <div class="plan-group music-showcase" data-category="music" id="music">
-              <div class="music-frame">
-                <div class="music-meta-top">
-                  <span>true love</span>
-                  <span class="music-kicker">songs that remind me of you</span>
-                  <span>2027</span>
-                </div>
-                <div class="music-ribbon-title">
-                  <span class="script-title music-script">Girl, I'm so in love with you</span>
-                </div>
-                <p class="music-hint">Hover or tap a vinyl sleeve to spin the record ♥</p>
-                <div class="vinyl-grid" id="vinylGrid"></div>
+          <!-- VERTICAL BAND 2: MOVIES (Moody Velvet Cinema Band) -->
+          <div class="plan-group movies-band" data-category="movies" id="movies">
+            <div class="plan-group-head light-head">
+              <h3 class="script-subtitle light-script">Movies We'll Watch Together</h3>
+              <span class="mono-tag light-mono">admit two · paaro &amp; me</span>
+            </div>
+            <div class="movies-grid" id="moviesGrid"></div>
+          </div>
+
+          <!-- VERTICAL BAND 3: MUSIC (Bold Burgundy Vinyl Gallery Frame) -->
+          <div class="plan-group music-showcase" data-category="music" id="music">
+            <div class="music-frame">
+              <div class="music-meta-top">
+                <span>true love</span>
+                <span class="music-kicker">songs that remind me of you</span>
+                <span>2027</span>
               </div>
+              <div class="music-ribbon-title">
+                <span class="script-title music-script">Girl, I'm so in love with you</span>
+              </div>
+              <p class="music-hint">Hover or tap a vinyl sleeve to spin the record ♥</p>
+              <div class="vinyl-grid" id="vinylGrid"></div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===============================================================
+    <!-- ===============================================================
            SECTION 4 — CLOSING DOODLE & "THANK YOU, ALWAYS"
            =============================================================== -->
-      <section class="section section-closing" id="always">
-        <!-- Image 6 Inspired Minimalist Chalk Doodle Card -->
-        <div class="doodle-card">
-          <div class="doodle-curls" aria-hidden="true">
-            <span class="curl c1">∿</span>
-            <span class="curl c2">∿</span>
-            <span class="curl c3">∿</span>
-            <span class="curl c4">∿</span>
-          </div>
-
-          <div class="doodle-text">
-            <p class="dl dl-1" id="doodleLine1">IF THE</p>
-            <p class="dl dl-2"><span class="dl-circled" id="doodleLine2">WORLD</span> WAS</p>
-            <p class="dl dl-3" id="doodleLine3">ENDING, I'D</p>
-            <p class="dl dl-4" id="doodleLine4">WANNA BE NEXT</p>
-            <p class="dl dl-5" id="doodleLine5">TO YOU.</p>
-          </div>
-
-          <!-- Two Cute Little Figures Sitting on a Hill (unclipped at every screen size) -->
-          <svg class="doodle-couple" viewBox="0 0 210 180" aria-hidden="true">
-            <!-- Left figure -->
-            <path d="M22 178 L36 106 C40 84, 78 84, 82 106 L96 178 Z" fill="#c7c3c3" stroke="#181515" stroke-width="2.5" />
-            <circle cx="59" cy="70" r="30" fill="#c7c3c3" stroke="#181515" stroke-width="2.5" />
-            <!-- Right figure leaning close -->
-            <path d="M76 178 L94 96 C98 72, 144 72, 152 96 L176 178 Z" fill="#bdb9b9" stroke="#181515" stroke-width="2.5" />
-            <circle cx="122" cy="54" r="32" fill="#bdb9b9" stroke="#181515" stroke-width="2.5" />
-            <!-- Tiny curl between them -->
-            <path d="M88 18 C92 4, 102 6, 98 16 C94 24, 86 18, 92 12" fill="none" stroke="#181515" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
-          <svg class="doodle-hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 54 Q460 6 1200 72 L1200 120 L0 120 Z" fill="#120d0e" />
-          </svg>
+    <section class="section section-closing" id="always">
+      <!-- Image 6 Inspired Minimalist Chalk Doodle Card -->
+      <div class="doodle-card">
+        <div class="doodle-curls" aria-hidden="true">
+          <span class="curl c1">∿</span>
+          <span class="curl c2">∿</span>
+          <span class="curl c3">∿</span>
+          <span class="curl c4">∿</span>
         </div>
-      </section>
-    </main>
 
-    <!-- Distinct Bottom Band Below Doodle Card -->
-    <div class="gingham-band ending-divider" aria-hidden="true"></div>
-    <footer class="site-footer ending-footer">
-      <button type="button" class="btn-wax-primary footer-toast-btn" id="popToastBtn">
-        Pop a New Year Toast ✦
-      </button>
-      <p>Made with ♥ for <strong>Paaro</strong> · Here's to 2027 &amp; every year after.</p>
-    </footer>
+        <div class="doodle-text">
+          <p class="dl dl-1" id="doodleLine1">IF THE</p>
+          <p class="dl dl-2"><span class="dl-circled" id="doodleLine2">WORLD</span> WAS</p>
+          <p class="dl dl-3" id="doodleLine3">ENDING, I'D</p>
+          <p class="dl dl-4" id="doodleLine4">WANNA BE NEXT</p>
+          <p class="dl dl-5" id="doodleLine5">TO YOU.</p>
+        </div>
 
-    <script src="js/content.js"></script>
-    <script src="js/app.js"></script>
-  </body>
+        <!-- Two Cute Little Figures Sitting on a Hill (unclipped at every screen size) -->
+        <svg class="doodle-couple" viewBox="0 0 210 180" aria-hidden="true">
+          <!-- Left figure -->
+          <path d="M22 178 L36 106 C40 84, 78 84, 82 106 L96 178 Z" fill="#c7c3c3" stroke="#181515"
+            stroke-width="2.5" />
+          <circle cx="59" cy="70" r="30" fill="#c7c3c3" stroke="#181515" stroke-width="2.5" />
+          <!-- Right figure leaning close -->
+          <path d="M76 178 L94 96 C98 72, 144 72, 152 96 L176 178 Z" fill="#bdb9b9" stroke="#181515"
+            stroke-width="2.5" />
+          <circle cx="122" cy="54" r="32" fill="#bdb9b9" stroke="#181515" stroke-width="2.5" />
+          <!-- Tiny curl between them -->
+          <path d="M88 18 C92 4, 102 6, 98 16 C94 24, 86 18, 92 12" fill="none" stroke="#181515" stroke-width="2.2"
+            stroke-linecap="round" />
+        </svg>
+        <svg class="doodle-hill" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 54 Q460 6 1200 72 L1200 120 L0 120 Z" fill="#120d0e" />
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Distinct Bottom Band Below Doodle Card -->
+  <div class="gingham-band ending-divider" aria-hidden="true"></div>
+  <footer class="site-footer ending-footer">
+    <button type="button" class="btn-wax-primary footer-toast-btn" id="popToastBtn">
+      ✦ XOXOXOXOXO ✦
+    </button>
+    <p>Made with ♥ for my <strong>baby</strong> · Here's to 2027 &amp; every year after.</p>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
 </html>
-
