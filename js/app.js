@@ -182,7 +182,7 @@
   const tagNoBtn = $("tagNoBtn");
   const tagReply = $("tagReply");
   const noReplies = [
-    "nice try Paaro ♥",
+    "so u dont love me anymore, ouchies :(",
     "that button is broken, oops!",
     "you definitely meant Yes!",
     "I refuse to accept No in 2027",

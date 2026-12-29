@@ -106,8 +106,8 @@
     <div class="nav-inner">
       <nav class="nav-links" aria-label="Page sections">
         <a href="#paaro">Paaro</a>
-        <a href="#letters">Letters</a>
         <a href="#plans">2027 Plans</a>
+        <a href="#letters">Letters</a>
       </nav>
       <button class="nav-toast-btn" id="navSparkleBtn" type="button" title="Throw sparkles!"
         aria-label="Throw New Year sparkles">
@@ -277,7 +277,81 @@
     </section>
 
     <!-- ===============================================================
-           SECTION 2 — TWO LETTERS FOR YOU
+           SECTION 2 — THINGS I WANT TO DO WITH YOU IN 2027
+           =============================================================== -->
+    <section class="section section-cream-frame" id="plans">
+      <div class="card-velvet-outer">
+        <div class="card-parchment plans-card">
+          <svg class="corner-bow bow-tr" viewBox="0 0 120 76" aria-hidden="true">
+            <use href="#icon-bow" />
+          </svg>
+
+          <div class="plans-header">
+            <h2 class="script-title">Let's Do Something Together</h2>
+            <span class="ribbon-pill">Our 2027 Bucket List</span>
+            <p class="editorial-intro">
+              Stuff i wanna do with you next year besides kissing you khekhekhe,
+              well imma get a job so its gonna be hard but ig we'll figure it out
+            </p>
+
+            <!-- Interactive Progress Pill -->
+            <div class="progress-badge" aria-live="polite">
+              <span class="pb-heart">♥</span>
+              <span id="progressText">0 of 8 memories ticked</span>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" role="tablist" aria-label="Filter 2027 plans">
+              <button type="button" class="filter-tab is-active" data-filter="all" role="tab"
+                aria-selected="true">All</button>
+              <button type="button" class="filter-tab" data-filter="games" role="tab" aria-selected="false">🎮
+                Games</button>
+              <button type="button" class="filter-tab" data-filter="music" role="tab" aria-selected="false">🎵
+                Music</button>
+              <button type="button" class="filter-tab" data-filter="movies" role="tab" aria-selected="false">🎬
+                Movies</button>
+            </div>
+          </div>
+
+          <!-- VERTICAL BAND 1: GAMES (Blush Gingham Scrapbook Band) -->
+          <div class="plan-group games-band" data-category="games" id="games">
+            <div class="plan-group-head">
+              <h3 class="script-subtitle">Games We'll Play</h3>
+              <span class="mono-tag">co-op · cozy · late nights</span>
+            </div>
+            <div class="games-grid" id="gamesGrid"></div>
+          </div>
+
+          <!-- VERTICAL BAND 2: MOVIES (Moody Velvet Cinema Band) -->
+          <div class="plan-group movies-band" data-category="movies" id="movies">
+            <div class="plan-group-head light-head">
+              <h3 class="script-subtitle light-script">Movies We'll Watch Together</h3>
+              <span class="mono-tag light-mono">admit two · paaro &amp; me</span>
+            </div>
+            <div class="movies-grid" id="moviesGrid"></div>
+          </div>
+
+          <!-- VERTICAL BAND 3: MUSIC (Bold Burgundy Vinyl Gallery Frame) -->
+          <div class="plan-group music-showcase" data-category="music" id="music">
+            <div class="music-frame">
+              <div class="music-meta-top">
+                <span>true love</span>
+                <span class="music-kicker">songs that remind me of you</span>
+                <span>2027</span>
+              </div>
+              <div class="music-ribbon-title">
+                <span class="script-title music-script">Girl, I'm so in love with you</span>
+              </div>
+              <p class="music-hint">Hover or tap a vinyl sleeve to spin the record ♥</p>
+              <div class="vinyl-grid" id="vinylGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+           SECTION 3 — TWO LETTERS FOR YOU
            =============================================================== -->
     <section class="section section-burgundy" id="letters">
       <div class="section-heading-light">
@@ -502,80 +576,6 @@
             </div>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- ===============================================================
-           SECTION 3 — THINGS I WANT TO DO WITH YOU IN 2027
-           =============================================================== -->
-    <section class="section section-cream-frame" id="plans">
-      <div class="card-velvet-outer">
-        <div class="card-parchment plans-card">
-          <svg class="corner-bow bow-tr" viewBox="0 0 120 76" aria-hidden="true">
-            <use href="#icon-bow" />
-          </svg>
-
-          <div class="plans-header">
-            <h2 class="script-title">Let's Do Something Together</h2>
-            <span class="ribbon-pill">Our 2027 Bucket List</span>
-            <p class="editorial-intro">
-              Stuff i wanna do with you next year besides kissing you khekhekhe,
-              well imma get a job so its gonna be hard but ig we'll figure it out
-            </p>
-
-            <!-- Interactive Progress Pill -->
-            <div class="progress-badge" aria-live="polite">
-              <span class="pb-heart">♥</span>
-              <span id="progressText">0 of 8 memories ticked</span>
-            </div>
-
-            <!-- Filter Tabs -->
-            <div class="filter-tabs" role="tablist" aria-label="Filter 2027 plans">
-              <button type="button" class="filter-tab is-active" data-filter="all" role="tab"
-                aria-selected="true">All</button>
-              <button type="button" class="filter-tab" data-filter="games" role="tab" aria-selected="false">🎮
-                Games</button>
-              <button type="button" class="filter-tab" data-filter="music" role="tab" aria-selected="false">🎵
-                Music</button>
-              <button type="button" class="filter-tab" data-filter="movies" role="tab" aria-selected="false">🎬
-                Movies</button>
-            </div>
-          </div>
-
-          <!-- VERTICAL BAND 1: GAMES (Blush Gingham Scrapbook Band) -->
-          <div class="plan-group games-band" data-category="games" id="games">
-            <div class="plan-group-head">
-              <h3 class="script-subtitle">Games We'll Play</h3>
-              <span class="mono-tag">co-op · cozy · late nights</span>
-            </div>
-            <div class="games-grid" id="gamesGrid"></div>
-          </div>
-
-          <!-- VERTICAL BAND 2: MOVIES (Moody Velvet Cinema Band) -->
-          <div class="plan-group movies-band" data-category="movies" id="movies">
-            <div class="plan-group-head light-head">
-              <h3 class="script-subtitle light-script">Movies We'll Watch Together</h3>
-              <span class="mono-tag light-mono">admit two · paaro &amp; me</span>
-            </div>
-            <div class="movies-grid" id="moviesGrid"></div>
-          </div>
-
-          <!-- VERTICAL BAND 3: MUSIC (Bold Burgundy Vinyl Gallery Frame) -->
-          <div class="plan-group music-showcase" data-category="music" id="music">
-            <div class="music-frame">
-              <div class="music-meta-top">
-                <span>true love</span>
-                <span class="music-kicker">songs that remind me of you</span>
-                <span>2027</span>
-              </div>
-              <div class="music-ribbon-title">
-                <span class="script-title music-script">Girl, I'm so in love with you</span>
-              </div>
-              <p class="music-hint">Hover or tap a vinyl sleeve to spin the record ♥</p>
-              <div class="vinyl-grid" id="vinylGrid"></div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
