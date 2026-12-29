@@ -14,10 +14,10 @@ window.SITE_CONTENT = {
     herName: "Paaro",
     year: "2027",
     countdownTargetISO: "2027-01-01T00:00:00+05:30",
-    senderName: "Yours pyara tharki",
+    senderName: "Your pyara mard, Mr. Chad",
     heroDateLabel: "01 · 01 · 2027",
     heroHeadline: "Happy New Year, My Paaro",
-    heroSubline: "A little corner of the internet, sealed with love for our 2027",
+    heroSubline: "A little reminder that your bf loves you and cares about you.",
     heroNote:
       "I know how much u like letters, here's a lil something for a great start to your year baby",
   },
